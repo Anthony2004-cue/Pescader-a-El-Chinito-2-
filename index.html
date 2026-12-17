@@ -4,200 +4,277 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pescadería El Chinito 2 - Menú</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
     
     <style>
         :root {
-            --orange: #ff8c42;
-            --red: #e84c2b;
-            --navy: #083851;
-            --sea: #087e8b;
-            --ink: #243c48;
-            --paper: #fffdf9;
-            --green: #128c54;
+            --black: #133b4b;
+            --deep: #155d61;
+            --card: #fffdf8;
+            --gold: #e5b75e;
+            --light-gold: #fff0bf;
+            --line: #d8c6a3;
+            --cream: #fff9ed;
+            --muted: #486471;
+            --green: #177a51;
+            --turquoise: #26968e;
+            --coral: #c4675b;
+            --red-soft: #b6534e;
+            --red-deep: #8d3c38;
+            --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
         }
         * { box-sizing: border-box; }
-        html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+        html { scroll-behavior: smooth; scroll-padding-top: 28px; color-scheme: light; }
         body {
-            margin: 0;
+            margin: 0; color: var(--black);
             font-family: 'Montserrat', Arial, sans-serif;
-            color: var(--ink);
-            background: #fff6ed;
-            background-image: radial-gradient(ellipse at 10% 8%, #ffe4cc 0, transparent 42%),
-                              radial-gradient(ellipse at 95% 48%, #d9f1f0 0, transparent 40%);
-            background-attachment: fixed;
-            padding-bottom: 110px;
-            overflow-x: hidden;
+            background: #f5f1e7;
+            padding-bottom: 115px; overflow-x: hidden;
+        }
+        body::before {
+            content: ''; position: fixed; z-index: -1; inset: 0; pointer-events: none;
+            background: radial-gradient(ellipse at 12% 10%, #e9b85a26, transparent 45%),
+                        radial-gradient(ellipse at 90% 60%, #4baea82b, transparent 48%),
+                        radial-gradient(ellipse at 38% 100%, #eea28c29, transparent 50%);
+            animation: atmospheric 13s ease-in-out infinite alternate;
         }
         .scroll-progress {
-            position: fixed; top: 0; left: 0; z-index: 1100;
-            width: 100%; height: 4px; background: #42dccb;
-            transform-origin: left; transform: scaleX(0); pointer-events: none;
+            position: fixed; left:0; top:0; width:100%; height: 3px; z-index: 1100;
+            background: linear-gradient(90deg, #26968e, #e5b75e, #c4675b);
+            box-shadow: 0 0 18px #e7c47fbd; transform-origin: left;
+            transform: scaleX(0); pointer-events: none;
         }
         header {
-            isolation: isolate;
-            position: relative; overflow: hidden;
-            text-align: center;
-            min-height: 410px; padding: 52px 24px 105px;
-            color: white;
-            background: linear-gradient(120deg, #bd3518, #f36f36, #ff9a49, #da401e);
-            background-size: 320% 320%;
-            animation: ocean-gradient 14s ease infinite;
+            position: relative; isolation: isolate; overflow: hidden; text-align: center;
+            padding: 52px 24px 104px;
+            background: radial-gradient(ellipse at 92% 18%, #c4675b80, transparent 42%), radial-gradient(ellipse at 44% 18%, #319d99 0%, #176d78 39%, #163c55 82%);
+            background-size: 130% 130%; animation: coastal-light 12s ease-in-out infinite alternate;
+            color: var(--cream);
         }
         header::before {
-            content: ''; position: absolute; z-index: -1;
-            inset: 0;
-            background: radial-gradient(circle at 50% 28%, #ffffff2c, transparent 44%),
-                        repeating-radial-gradient(ellipse at 0 0, #ffffff09 0 2px, transparent 3px 28px);
+            content: ''; position: absolute; z-index:-1; inset:0; opacity:.6; pointer-events:none;
+            background: repeating-linear-gradient(125deg, transparent 0 30px, #fff2ce13 31px 32px, transparent 33px 80px);
+            mask-image: radial-gradient(ellipse, transparent 10%, black 95%);
         }
-        .ocean-decor { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: -1; }
+        header::after {
+            content: ''; position: absolute; z-index:-1; inset:0; pointer-events:none;
+            background: radial-gradient(ellipse at var(--hero-x, 50%) var(--hero-y, 30%), #efcb7940, transparent 45%);
+            transition: opacity .4s;
+        }
+        .ocean-decor { position:absolute; inset:0; z-index:-1; pointer-events:none; overflow:hidden; }
+        .halo-ring {
+            position: absolute; left: 50%; top: 36%; width: min(540px, 92vw); aspect-ratio:1;
+            border: 1px solid #f3d59444; border-radius: 50%; transform: translate(-50%,-50%);
+            box-shadow: 0 0 40px #d3ae650b, inset 0 0 30px #d3ae6509;
+            animation: halo-breathe 7s ease-in-out infinite;
+        }
+        .halo-ring.second { width:min(730px, 115vw); animation-delay:-3s; border-color:#f4d9952a; }
         .bubble {
-            position: absolute; bottom: -100px; left: var(--left);
-            width: var(--size); height: var(--size); border-radius: 50%;
-            border: 1.5px solid #ffffff70; background: #ffffff12;
-            box-shadow: inset 0 0 10px #ffffff33;
-            animation: float-bubble var(--duration) linear infinite;
-            animation-delay: var(--delay);
+            position:absolute; bottom:-70px; left:var(--left); width:var(--size); height:var(--size);
+            border-radius:50%; border:1px solid #f9e1a57e; background:#e0f6f21a;
+            box-shadow: inset 0 0 9px #e0f6f240; animation: float-bubble var(--duration) linear infinite;
+            animation-delay:var(--delay);
         }
         .fish {
-            display: block; position: absolute; width: 36px; height: 18px;
-            border-radius: 55% 65% 65% 55%; background: #fff6;
-            left: -85px; top: var(--top);
-            animation: swim var(--speed) linear infinite;
-            animation-delay: var(--delay);
+            position:absolute; width:36px; height:18px; border-radius:55% 65% 65% 55%;
+            background:linear-gradient(120deg,#e5b75e,#ffe8b8); opacity:.35;
+            left:-85px; top:var(--top); animation: swim var(--speed) linear infinite var(--delay);
         }
-        .fish::before {
-            content: ''; position: absolute; right: 33px; top: -1px;
-            border-top: 10px solid transparent; border-bottom: 10px solid transparent;
-            border-left: 16px solid #fff6;
-        }
-        .fish::after {
-            content: ''; position: absolute; width: 4px; height: 4px;
-            border-radius: 50%; background: #b9502b; right: 6px; top: 6px;
-        }
+        .fish::before { content:''; position:absolute; right:33px; top:-1px; border-top:10px solid transparent; border-bottom:10px solid transparent; border-left:16px solid #efc77c; }
+        .fish::after { content:''; position:absolute; width:4px; height:4px; border-radius:50%; background:#222a20; right:6px; top:6px; }
         .wave {
-            position: absolute; z-index: -1; pointer-events: none;
-            width: 140%; height: 96px; bottom: -68px; left: -20%;
-            background: #fff6ed; border-radius: 47% 53% 0 0 / 70% 70% 0 0;
-            animation: wave 8s ease-in-out infinite alternate;
+            position:absolute; z-index:-1; pointer-events:none; width:140%; height:92px;
+            bottom:-68px; left:-20%; background:#f5f1e7; border-radius:47% 53% 0 0 / 70% 70% 0 0;
+            border-top:1px solid #e4d8c3; animation:wave 9s ease-in-out infinite alternate;
         }
-        .wave.back {
-            bottom: -48px; background: #ffffff38; animation-duration: 11s;
-            animation-direction: alternate-reverse;
-        }
+        .wave.back { bottom:-52px; background:#398d8c; border-color:#ffe2ac70; animation-duration:13s; animation-direction:alternate-reverse; }
         .logo-container {
-            position: relative; width: 154px; height: 154px;
-            display: grid; place-items: center; margin: 0 auto 22px;
-            border: 4px solid #ffffffd9; background: #fff8ef; border-radius: 24px;
-            box-shadow: 0 16px 36px #a4322355, 0 0 0 10px #ffffff25;
-            animation: logo-in .8s cubic-bezier(.2,.8,.2,1) both, logo-float 4s 1s ease-in-out infinite;
+            position:relative; display:grid; place-items:center; width:142px; height:142px;
+            padding:5px; margin:0 auto 25px; border:2px solid var(--gold); border-radius:20px;
+            background:#fff9ed; box-shadow:0 0 0 7px #d3ae6511, 0 18px 45px #0008;
+            animation:logo-in .9s cubic-bezier(.2,.8,.2,1) both, logo-float 4.6s 1s ease-in-out infinite;
         }
-        .logo-container img { width: 100%; height: 100%; object-fit: contain; border-radius: 20px; }
-        .logo-fallback { color: var(--navy); font-size: 58px; }
-        .logo-container:not(.missing) .logo-fallback { display: none; }
-        .logo-container.missing img { display: none; }
-        h1 { margin: 0; font-weight: 900; font-size: clamp(2.3rem, 6vw, 4rem); letter-spacing: -.055em; line-height: 1.08; text-shadow: 0 5px 25px #7720064d; animation: hero-in .8s .12s both; }
-        .subtitle { margin: 13px 0 0; font-size: clamp(.9rem, 2vw, 1.1rem); font-weight: 700; animation: hero-in .8s .25s both; }
-        .hero-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 24px; animation: hero-in .8s .4s both; }
-        .hero-links a { text-decoration: none; color: var(--navy); background: white; font-size: .86rem; font-weight: 800; padding: 11px 19px; border-radius: 40px; box-shadow: 0 6px 20px #762c1240; transition: transform .24s, background .24s, box-shadow .24s; }
-        .hero-links a:last-child { background: #ffffff24; color: white; border: 1px solid #ffffff9c; }
-        .hero-links a:hover { transform: translateY(-4px); background: #fff1dc; color: var(--navy); box-shadow: 0 10px 21px #762c124c; }
-        .container { max-width: 940px; margin: -42px auto 45px; padding: 30px 34px; background: var(--paper); border: 1px solid #ffffff; border-radius: 30px; box-shadow: 0 18px 70px #73421f17; position: relative; }
+        .logo-container::before {
+            position:absolute; content:''; inset:-25px; border:1px solid transparent;
+            border-top-color:#f8deb1; border-right-color:#bda06b;
+            border-radius:50%; animation:ring-spin 8s linear infinite;
+        }
+        .logo-container img { width:100%; height:100%; object-fit:contain; border-radius:8px; }
+        .logo-fallback { color:#1c422f; font-size:55px; }
+        .logo-container:not(.missing) .logo-fallback { display:none; }
+        .logo-container.missing img { display:none; }
+        h1 {
+            margin:0; font-family:var(--serif); font-weight:700; font-size:clamp(2.65rem,7.3vw,5.65rem);
+            letter-spacing:.015em; line-height:1.08; color:var(--light-gold);
+            animation:hero-in .9s .12s both, title-shine 7s 1s ease-in-out infinite;
+        }
+        @supports (background-clip: text) {
+            h1 {
+                background:linear-gradient(110deg,#f4d38c 8%,#fff0c5 32%,#ffffff 44%,#efc77c 68%,#ffe5ae 91%);
+                background-size:235% 100%; background-clip:text; color:transparent;
+            }
+        }
+        .subtitle { color:#fff6e8; margin:14px 0 0; font-size:clamp(.8rem,2vw,1rem); font-weight:500; letter-spacing:.035em; animation:hero-in .8s .25s both; }
+        .hero-links { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin-top:26px; animation:hero-in .8s .4s both; }
+        .hero-links a {
+            text-decoration:none; background:linear-gradient(115deg,#e5b75e,#fff1c1,#e5b75e);
+            background-size:220% 100%; color:#0b1712; font-size:.85rem; font-weight:800;
+            padding:13px 23px; border:1px solid #e7c47e; border-radius:6px;
+            box-shadow:0 7px 25px #0005; transition:transform .3s, background-position .5s, box-shadow .3s;
+        }
+        .hero-links a:last-child { background:#ad514b; color:#fff8ef; border-color:#f3b9a9; }
+        .hero-links a:hover { transform:translateY(-4px); background-position:100% 0; box-shadow:0 10px 32px #d3ae6530; }
+        .container {
+            max-width:1050px; position:relative; margin:-45px auto 52px; padding:38px;
+            background:linear-gradient(145deg,#fffdf8,#fffbf4 58%,#fcf5e9);
+            border:1px solid #e4d6bd; border-radius:18px; box-shadow:0 24px 75px #31575b25;
+        }
         .section-title {
-            color: var(--navy); position: relative; width: fit-content;
-            margin: 0 0 26px; font-size: clamp(1.45rem, 4vw, 2rem);
-            font-weight: 900; letter-spacing: -.045em; padding-bottom: 13px;
+            color:var(--red-deep); font-family:var(--serif); font-size:clamp(1.95rem,4vw,2.65rem);
+            font-weight:600; position:relative; width:fit-content; padding:0 0 14px; margin:0 0 28px;
+            letter-spacing:.005em;
         }
         .section-title::after {
-            content: ''; position: absolute; left: 0; bottom: 0; height: 4px; width: 52px;
-            background: linear-gradient(90deg, var(--orange), var(--red)); border-radius: 10px;
-            transition: width .65s cubic-bezier(.2,.7,.3,1);
+            content:''; position:absolute; left:0; bottom:0; height:2px; width:58px; border-radius:2px;
+            background:linear-gradient(90deg,#c4675b,#e5b75e,#26968e); transition:width .8s cubic-bezier(.2,.7,.3,1);
+            box-shadow:0 0 10px #d3ae654f;
         }
-        .section-title.is-visible::after, .section-title:hover::after { width: 100%; }
-        .menu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+        .section-title.is-visible::after, .section-title:hover::after {width:100%;}
+        .menu-grid {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; perspective:1100px; }
         .menu-item {
-            isolation: isolate; position: relative; overflow: hidden;
-            background: #fff; border: 1px solid #efdfd4; border-radius: 17px;
-            padding: 16px 16px 16px 20px; box-shadow: 0 3px 10px #4a342109;
-            transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, border-color .35s;
+            position:relative; isolation:isolate; overflow:hidden; min-height:108px;
+            background:linear-gradient(120deg,#fffdfa,#fff9f2 78%,#faeee7);
+            border:1px solid #e5d8bc; border-radius:12px; padding:20px 18px 18px 20px;
+            box-shadow:0 5px 15px #2546520d;
+            transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+            transition:transform .25s ease-out,border-color .35s,box-shadow .35s,background .35s;
         }
         .menu-item::before {
-            content:''; position:absolute; left:0; top:0; bottom:0; width:4px;
-            background: linear-gradient(180deg,var(--orange),var(--red));
-            transition: width .3s;
+            content:''; position:absolute; inset:0; z-index:-1; opacity:.5; pointer-events:none;
+            background:radial-gradient(circle at var(--spot-x, 50%) var(--spot-y, 40%),#f0c97832,transparent 65%);
+            transition:opacity .3s;
         }
         .menu-item::after {
-            content:''; position:absolute; z-index:-1; inset:0; pointer-events:none;
-            background: linear-gradient(108deg, transparent 5%,#ff9b481c 47%,#fff2dcd9 50%,transparent 78%);
-            transform: translateX(-110%); transition: transform .65s ease;
+            content:''; position:absolute; top:12px; bottom:12px; left:0; width:2px;
+            border-radius:2px; background:linear-gradient(to bottom,transparent,#c4675b,transparent);
+            box-shadow:0 0 10px #e6a28c33;
         }
-        .item-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-        .item-name { font-weight: 800; font-size: 1rem; color: var(--navy); line-height: 1.35; }
+        .item-header {display:flex; justify-content:space-between; gap:14px; align-items:center; }
+        .item-name {font-family:var(--serif); font-weight:600; color:#173f50; font-size:clamp(1.08rem,2vw,1.35rem); line-height:1.35; }
         .item-price {
-            flex: 0 0 auto; white-space: nowrap; color: #b83d22; font-weight: 900; font-size: .99rem;
-            background: #fff0e4; padding: 6px 9px; border-radius: 8px;
-            transition: transform .3s cubic-bezier(.2,.8,.2,1.4), background .25s, color .25s;
+            --price-delay:var(--item-delay,0s);
+            position:relative; isolation:isolate; overflow:hidden; flex:0 0 auto; display:inline-block;
+            white-space:nowrap; font-weight:800; font-size:1rem; font-variant-numeric:tabular-nums;
+            color:#793530; background:linear-gradient(135deg,#e1a694 0%,#ffe3d2 36%,#f4c5b3 65%,#df9f8e);
+            border:1px solid #d7a291; border-radius:8px; padding:9px 12px;
+            box-shadow:0 3px 15px #d3ae6540; transform-origin:center;
+            animation:price-float 3.2s ease-in-out var(--price-delay) infinite, price-glow 3.2s ease-in-out var(--price-delay) infinite;
+            transition:box-shadow .3s;
         }
-        .item-spec { margin-top: 10px; color: #566973; font-size: .84rem; line-height: 1.6; }
-        @media (hover: hover) and (pointer: fine) {
-            .menu-item:hover { transform: translateY(-6px); border-color: #ff9e67; box-shadow: 0 15px 30px #8543231b; }
-            .menu-item:hover::before { width: 6px; }
-            .menu-item:hover::after { transform: translateX(115%); }
-            .menu-item:hover .item-price { transform: scale(1.08) rotate(-3deg); background: #b83d22; color: white; }
-            .bebidas-section .menu-item:hover { border-color: #58bcb9; }
-            .bebidas-section .menu-item:hover .item-price { background: var(--sea); color: white; }
+        .item-price::after {
+            content:''; position:absolute; pointer-events:none; z-index:-1; inset:-15% -60%;
+            background:linear-gradient(105deg,transparent 30%,#fff9dbb8 50%,transparent 70%);
+            animation:price-shine 3.8s linear var(--price-delay) infinite;
+            transform:translateX(-70%);
         }
-        .menu-item.tap { animation: tap .38s ease; }
-        .bebidas-section { margin-top: 45px; padding-top: 28px; border-top: 1px solid #e5ece9; }
-        .bebidas-section .section-title::after, .bebidas-section .menu-item::before { background: linear-gradient(90deg, #31bcb6, var(--sea)); }
-        .bebidas-section .item-price { color: #075b64; background: #e3f6f4; }
-        .footer-note { margin-top: 30px; display: flex; align-items: center; justify-content: center; gap: 8px; background: #fff1e3; color: #a64419; border: 1px solid #f8bc8c; padding: 15px; border-radius: 14px; text-align: center; font-weight: 700; font-size: .9rem; }
-        .footer-note .note-icon { display: inline-block; animation: note-rock 3s ease-in-out infinite; }
-        /* Animaciones al entrar en pantalla. El contenido permanece legible sin JavaScript. */
-        .reveal-ready .reveal { opacity: 0; transform: translateY(24px); }
-        .reveal-ready .reveal.is-visible { animation: reveal-in .62s var(--reveal-delay, 0ms) cubic-bezier(.2,.75,.25,1) both; }
-        .whatsapp-container { position: fixed; bottom: max(20px, env(safe-area-inset-bottom)); right: 20px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; z-index: 1000; animation: hero-in .65s .6s both; }
-        .whatsapp-badge { background: #fff; padding: 7px 12px; border-radius: 30px; font-size: .73rem; font-weight: 800; color: #285e42; box-shadow: 0 4px 20px #163b3122; display: flex; gap: 7px; align-items: center; }
-        .status-dot { width: 8px; height: 8px; border-radius: 100%; background: #19ab62; box-shadow: 0 0 0 0 #19ab6255; animation: status-pulse 2s ease-out infinite; }
-        .whatsapp-btn { position: relative; isolation: isolate; color: white; background: var(--green); border-radius: 40px; padding: 13px 22px; text-decoration: none; display: flex; align-items: center; gap: 10px; font-weight: 800; box-shadow: 0 8px 25px #128c5450; transition: transform .25s, background .25s; }
-        .whatsapp-btn::before { content: ''; border: 2px solid #1dbf6c; position: absolute; inset: 0; border-radius: inherit; z-index: -1; animation: button-pulse 2.8s ease-out infinite; }
-        .whatsapp-btn:hover { background: #08753f; transform: translateY(-4px); }
-        .whatsapp-icon { width: 24px; height: 24px; fill: white; }
-        a:focus-visible { outline: 3px solid #083851; outline-offset: 4px; }
-        @keyframes ocean-gradient { 0%,100% {background-position: 0 50%;} 50% {background-position: 100% 50%;} }
-        @keyframes float-bubble { 0% {transform: translate(0,0) scale(.8); opacity:0;} 12%,80% {opacity:.65;} 100% {transform: translate(40px,-540px) scale(1.15); opacity:0;} }
-        @keyframes swim { 0% { transform: translateX(-70px) translateY(0) scale(.85); } 100% { transform: translateX(calc(100vw + 180px)) translateY(-48px) scale(1.05); } }
-        @keyframes wave { from { transform: translateX(-3%) rotate(-1deg); } to { transform: translateX(3%) rotate(1deg); } }
-        @keyframes hero-in { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
-        @keyframes logo-in { from { opacity:0; scale:.78; } to { opacity:1; scale:1; } }
-        @keyframes logo-float { 0%,100% { transform:translateY(0) rotate(-1deg); } 50% { transform:translateY(-7px) rotate(1deg); } }
-        @keyframes reveal-in { from { opacity:0; transform: translateY(24px) scale(.98); } 100% { opacity:1; transform: none; } }
-        @keyframes status-pulse { 0% { box-shadow:0 0 0 0 #19ab6266; } 75%,100% { box-shadow:0 0 0 7px #19ab6200; } }
-        @keyframes button-pulse { 0%,100% { transform: scale(1); opacity:0; } 18% {opacity:.8;} 75% { transform:scale(1.13,1.25); opacity:0; } }
-        @keyframes tap { 0%,100% { transform:scale(1); } 50% { transform:scale(.975); } }
-        @keyframes note-rock { 0%,100% {transform:rotate(0);} 18% {transform:rotate(-10deg);} 34% {transform:rotate(9deg);} 50% {transform:rotate(0);} }
-        @media(max-width: 700px) {
-            header { min-height: 390px; padding: 38px 18px 88px; }
-            .logo-container { width: 132px; height: 132px; }
-            .container { margin: -35px 12px 25px; padding: 24px 18px; border-radius: 23px; }
-            .menu-grid { grid-template-columns: 1fr; gap: 12px; }
-            .menu-item { padding: 14px 14px 14px 18px; }
-            .whatsapp-container { right: 16px; bottom: 16px; }
-            .whatsapp-btn { padding: 12px 18px; font-size: .9rem; }
-            .section-title { margin-bottom: 20px; }
+        .item-spec {color:var(--muted); font-size:.86rem; line-height:1.65; margin-top:10px;}
+        @media (hover:hover) and (pointer:fine) {
+            .menu-item:hover {
+                transform:perspective(800px) translateY(-5px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+                border-color:#c4675b88; box-shadow:0 14px 35px #25465222, 0 0 20px #d3ae6516;
+            }
+            .menu-item:hover::before {opacity:1;}
+            .menu-item:hover .item-price { animation:price-hover 1.4s ease-in-out infinite, price-glow 1.4s ease-in-out infinite; }
+            .menu-item:hover .item-price::after {animation-duration:1.4s;}
         }
-        @media(prefers-reduced-motion: reduce) {
-            *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-            .reveal-ready .reveal { opacity: 1; transform: none; }
-            .ocean-decor, .scroll-progress { display: none; }
+        .menu-item.tap {animation:tap .4s ease;}
+        .bebidas-section {margin-top:44px; padding-top:30px; border-top:1px solid #e4d8c3; }
+        .bebidas-section .section-title {color:#155d61;}
+        .bebidas-section .section-title::after {background:linear-gradient(90deg,#26968e,#e5b75e);}
+        .bebidas-section .menu-item {background:linear-gradient(130deg,#f6fffc,#eef8f5); border-color:#c9dfd9;}
+        .bebidas-section .menu-item::after {background:linear-gradient(to bottom,transparent,#26968e,transparent);}
+        .bebidas-section .menu-item:hover {border-color:#26968e99;}
+         .bebidas-section .item-price {color:#22584f; background:linear-gradient(135deg,#82c6b7,#d5f1de,#9bd6c4); border-color:#82c6b7;}
+        .footer-note {
+            display:flex; align-items:center; justify-content:center; gap:10px; text-align:center;
+            margin-top:32px; padding:16px; border:1px solid #d3ae6560; border-radius:10px;
+            background:#fff0e6; color:#8d3c38; font-size:.85rem; font-weight:600;
+        }
+        .footer-note .note-icon {display:inline-block; animation:note-rock 3.2s ease-in-out infinite;}
+        /* Entrada progresiva; si se desactiva JavaScript el menú sigue visible. */
+        .reveal-ready .reveal {opacity:0; transform:translateY(35px) scale(.97);}
+        .reveal-ready .reveal.is-visible {animation:reveal-in .75s var(--reveal-delay,0ms) cubic-bezier(.17,.8,.25,1) both;}
+        .whatsapp-container {
+            position:fixed; bottom:max(22px,env(safe-area-inset-bottom)); right:22px; z-index:1000;
+            display:flex; flex-direction:column; align-items:flex-end; gap:8px; animation:hero-in .7s .5s both;
+        }
+        .whatsapp-badge {
+            display:flex; align-items:center; gap:8px; background:#fffdf8; color:#155d61;
+            border:1px solid #d3ae6555; border-radius:30px; padding:8px 13px; font-weight:700; font-size:.73rem;
+            box-shadow:0 4px 20px #25465225;
+        }
+        .status-dot {width:8px;height:8px;border-radius:50%;background:#64e79a;animation:status-pulse 2s ease-out infinite;}
+        .whatsapp-btn {
+            position:relative; isolation:isolate; display:flex; align-items:center; gap:10px;
+            padding:13px 22px; border-radius:40px; text-decoration:none; background:#176e45;
+            border:1px solid #75b28d; color:white; font-weight:800; box-shadow:0 7px 26px #0007;
+            transition:transform .25s,background .25s;
+        }
+        .whatsapp-btn::before {content:'';position:absolute;inset:0;z-index:-1;border:2px solid #8fdaa8;border-radius:inherit;animation:button-pulse 2.8s ease-out infinite;}
+        .whatsapp-btn:hover {transform:translateY(-4px);background:#258953;}
+        .whatsapp-icon {width:24px;height:24px;fill:white;}
+        a:focus-visible {outline:3px solid #26968e;outline-offset:4px;}
+        /* Movimiento del ambiente, anillos y partículas. */
+        @keyframes coastal-light {from{background-position:0% 30%;}to{background-position:100% 65%;}}
+        @keyframes atmospheric {from{transform:scale(1);opacity:.7;}to{transform:scale(1.13);opacity:1;}}
+        @keyframes halo-breathe {0%,100%{transform:translate(-50%,-50%) scale(.94);opacity:.4;}50%{transform:translate(-50%,-50%) scale(1.04);opacity:1;}}
+        @keyframes ring-spin {to{transform:rotate(360deg);}}
+        @keyframes logo-in {from{opacity:0;scale:.75;}to{opacity:1;scale:1;}}
+        @keyframes logo-float {0%,100%{transform:translateY(0) rotate(-1deg);}50%{transform:translateY(-9px) rotate(1deg);}}
+        @keyframes title-shine {0%,100%{background-position:0 50%;}50%{background-position:100% 50%;}}
+        @keyframes float-bubble {0%{transform:translate(0,0) scale(.8);opacity:0;}15%,70%{opacity:.55;}100%{transform:translate(38px,-570px) scale(1.1);opacity:0;}}
+        @keyframes swim {0%{transform:translate(-45px,0);}100%{transform:translate(calc(100vw + 175px),-35px);}}
+        @keyframes wave {from{transform:translateX(-3%) rotate(-1deg);}to{transform:translateX(3%) rotate(1deg);}}
+        @keyframes hero-in {from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+        @keyframes reveal-in {from{opacity:0;transform:translateY(35px) scale(.97);}to{opacity:1;transform:none;}}
+        /* Los precios se elevan, giran suavemente y brillan sin necesidad de tocar la tarjeta. */
+        @keyframes price-float {0%,100%{transform:translateY(0) rotate(-1deg) scale(1);}24%{transform:translateY(-3px) rotate(1.8deg) scale(1.055);}50%{transform:translateY(0) rotate(0deg) scale(1);}76%{transform:translateY(-2px) rotate(-1.8deg) scale(1.035);}}
+        @keyframes price-glow {0%,100%{box-shadow:0 3px 11px #d3ae6533;}50%{box-shadow:0 3px 21px #e8bc6a80,0 0 5px #ffd99549;}}
+        @keyframes price-shine {0%,30%{transform:translateX(-75%);}75%,100%{transform:translateX(75%);}}
+        @keyframes price-hover {0%,100%{transform:scale(1);}50%{transform:translateY(-5px) scale(1.1) rotate(-3deg);}}
+        @keyframes status-pulse {0%{box-shadow:0 0 0 0 #64e79a66;}75%,100%{box-shadow:0 0 0 7px #64e79a00;}}
+        @keyframes button-pulse {0%,100%{transform:scale(1);opacity:0;}18%{opacity:.8;}75%{transform:scale(1.13,1.25);opacity:0;}}
+        @keyframes tap {0%,100%{transform:scale(1);}50%{transform:scale(.975);}}
+        @keyframes note-rock {0%,100%{transform:rotate(0);}18%{transform:rotate(-10deg);}34%{transform:rotate(9deg);}50%{transform:rotate(0);}}
+        @media(max-width:1100px){.container{margin:-45px 22px 45px;}}
+        @media(max-width:700px){
+            header{padding:38px 16px 83px;}
+            .logo-container{width:124px;height:124px;}
+            .container{margin:-38px 11px 25px;padding:24px 15px;border-radius:15px;}
+            .menu-grid{grid-template-columns:1fr;gap:12px;}
+            .menu-item{min-height:0;padding:16px 14px 16px 16px;}
+            .item-price{font-size:.94rem;padding:8px 10px;}
+            .section-title{margin-bottom:21px;}
+            .whatsapp-container{right:15px;bottom:max(16px,env(safe-area-inset-bottom));}
+            .whatsapp-btn{padding:12px 17px;font-size:.9rem;}
+        }
+        @media(prefers-reduced-motion:reduce){
+            *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
+            .reveal-ready .reveal{opacity:1;transform:none;}
+            .menu-item,.menu-item:hover,.item-price{transform:none;}
+            .ocean-decor,.scroll-progress{display:none;}
         }
         @media print {
-            body { background: white; padding: 0; }
-            header { background: white; color: #083851; min-height: auto; padding: 16px; }
-            .ocean-decor, .wave, .hero-links, .whatsapp-container, .scroll-progress { display:none; }
-            .container { margin: 0; box-shadow: none; padding: 15px; }
-            .reveal-ready .reveal { opacity: 1; transform: none; animation: none; }
-            .menu-item { break-inside: avoid; }
+            *,*::before,*::after{animation:none!important;transition:none!important;box-shadow:none!important;}
+            body,header,.container,.menu-item,.bebidas-section .menu-item{background:white;color:#18201c;}
+            body{padding:0;}
+            header{padding:15px;}
+            h1,.section-title,.item-name,.subtitle,.item-spec,.footer-note{color:#18201c;background:none;}
+            .item-price{color:#18201c;background:#f5e2ae;}
+            .ocean-decor,.wave,.hero-links,.whatsapp-container,.scroll-progress{display:none;}
+            .container{margin:0;padding:15px;}
+            .reveal-ready .reveal{opacity:1;transform:none;}
+            .menu-item{break-inside:avoid;}
         }
     </style>
 </head>
@@ -207,6 +284,8 @@
 
 <header>
     <div class="ocean-decor" aria-hidden="true">
+        <span class="halo-ring"></span>
+        <span class="halo-ring second"></span>
         <span class="bubble" style="--left:5%;--size:24px;--duration:11s;--delay:-5s"></span>
         <span class="bubble" style="--left:15%;--size:52px;--duration:16s;--delay:-8s"></span>
         <span class="bubble" style="--left:25%;--size:18px;--duration:12s;--delay:-11s"></span>
@@ -238,7 +317,7 @@
 
     <div class="menu-grid">
 
-        <div class="menu-item">
+        <div class="menu-item" style="--item-delay:-0.38s">
             <div class="item-header">
                 <span class="item-name">Sancocho de Bagre</span>
                 <span class="item-price">$3.75</span>
@@ -248,7 +327,7 @@
             </div>
         </div>
 
-        <div class="menu-item">
+        <div class="menu-item" style="--item-delay:-0.76s">
             <div class="item-header">
                 <span class="item-name">Salvaje</span>
                 <span class="item-price">$3.75</span>
@@ -258,7 +337,7 @@
             </div>
         </div>
 
-        <div class="menu-item">
+        <div class="menu-item" style="--item-delay:-1.14s">
             <div class="item-header">
                 <span class="item-name">Guatita</span>
                 <span class="item-price">$3.50</span>
@@ -268,7 +347,7 @@
             </div>
         </div>
 
-        <div class="menu-item">
+        <div class="menu-item" style="--item-delay:-1.52s">
             <div class="item-header">
                 <span class="item-name">½ Guatita</span>
                 <span class="item-price">$2.25</span>
@@ -278,7 +357,7 @@
             </div>
         </div>
 
-        <div class="menu-item">
+        <div class="menu-item" style="--item-delay:-1.90s">
             <div class="item-header">
                 <span class="item-name">Mixta</span>
                 <span class="item-price">$3.75</span>
@@ -288,7 +367,7 @@
             </div>
         </div>
 
-        <div class="menu-item">
+        <div class="menu-item" style="--item-delay:-2.28s">
             <div class="item-header">
                 <span class="item-name">½ Mixta</span>
                 <span class="item-price">$3.50</span>
@@ -298,7 +377,7 @@
             </div>
         </div>
 
-        <div class="menu-item">
+        <div class="menu-item" style="--item-delay:-2.66s">
             <div class="item-header">
                 <span class="item-name">Americana</span>
                 <span class="item-price">$3.75</span>
@@ -308,7 +387,7 @@
             </div>
         </div>
 
-        <div class="menu-item">
+        <div class="menu-item" style="--item-delay:-0.00s">
             <div class="item-header">
                 <span class="item-name">½ Americana</span>
                 <span class="item-price">$3.50</span>
@@ -318,7 +397,7 @@
             </div>
         </div>
 
-        <div class="menu-item">
+        <div class="menu-item" style="--item-delay:-0.38s">
             <div class="item-header">
                 <span class="item-name">Pollo con Guata</span>
                 <span class="item-price">$3.75</span>
@@ -328,7 +407,7 @@
             </div>
         </div>
 
-        <div class="menu-item">
+        <div class="menu-item" style="--item-delay:-0.76s">
             <div class="item-header">
                 <span class="item-name">Encebollado</span>
                 <span class="item-price">$3.75</span>
@@ -338,7 +417,7 @@
             </div>
         </div>
 
-        <div class="menu-item">
+        <div class="menu-item" style="--item-delay:-1.14s">
             <div class="item-header">
                 <span class="item-name">½ Encebollado</span>
                 <span class="item-price">$3.25</span>
@@ -348,7 +427,7 @@
             </div>
         </div>
 
-        <div class="menu-item">
+        <div class="menu-item" style="--item-delay:-1.52s">
             <div class="item-header">
                 <span class="item-name">Bandera</span>
                 <span class="item-price">$5.00</span>
@@ -358,7 +437,7 @@
             </div>
         </div>
 
-        <div class="menu-item">
+        <div class="menu-item" style="--item-delay:-1.90s">
             <div class="item-header">
                 <span class="item-name">½ Bandera</span>
                 <span class="item-price">$4.25</span>
@@ -368,7 +447,7 @@
             </div>
         </div>
 
-        <div class="menu-item">
+        <div class="menu-item" style="--item-delay:-2.28s">
             <div class="item-header">
                 <span class="item-name">Ceviche de Camarón</span>
                 <span class="item-price">$7.25</span>
@@ -378,7 +457,7 @@
             </div>
         </div>
 
-        <div class="menu-item">
+        <div class="menu-item" style="--item-delay:-2.66s">
             <div class="item-header">
                 <span class="item-name">½ Ceviche de Camarón</span>
                 <span class="item-price">$5.25</span>
@@ -395,7 +474,7 @@
 
         <div class="menu-grid">
 
-            <div class="menu-item">
+            <div class="menu-item" style="--item-delay:-0.00s">
                 <div class="item-header">
                     <span class="item-name">Horchata / Fresco</span>
                     <span class="item-price">$0.50</span>
@@ -405,7 +484,7 @@
                 </div>
             </div>
 
-            <div class="menu-item">
+            <div class="menu-item" style="--item-delay:-0.38s">
                 <div class="item-header">
                     <span class="item-name">Jarra Horchata / Fresco</span>
                     <span class="item-price">$3.00</span>
@@ -415,7 +494,7 @@
                 </div>
             </div>
 
-            <div class="menu-item">
+            <div class="menu-item" style="--item-delay:-0.76s">
                 <div class="item-header">
                     <span class="item-name">Cola de Litro</span>
                     <span class="item-price">$2.00</span>
@@ -425,7 +504,7 @@
                 </div>
             </div>
 
-            <div class="menu-item">
+            <div class="menu-item" style="--item-delay:-1.14s">
                 <div class="item-header">
                     <span class="item-name">Cola Personal</span>
                     <span class="item-price">$0.75</span>
@@ -435,7 +514,7 @@
                 </div>
             </div>
 
-            <div class="menu-item">
+            <div class="menu-item" style="--item-delay:-1.52s">
                 <div class="item-header">
                     <span class="item-name">Café</span>
                     <span class="item-price">$0.50</span>
@@ -514,6 +593,33 @@
                     if (event.animationName === 'tap') card.classList.remove('tap');
                 });
             });
+
+            // Efecto de iluminación y profundidad al acercar el puntero.
+            if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !prefersReducedMotion.matches) {
+                const hero = document.querySelector('header');
+                hero.addEventListener('pointermove', event => {
+                    if (prefersReducedMotion.matches) return;
+                    const bounds = hero.getBoundingClientRect();
+                    hero.style.setProperty('--hero-x', ((event.clientX-bounds.left)/bounds.width*100)+'%');
+                    hero.style.setProperty('--hero-y', ((event.clientY-bounds.top)/bounds.height*100)+'%');
+                });
+                document.querySelectorAll('.menu-item').forEach(card => {
+                    card.addEventListener('pointermove', event => {
+                        if (prefersReducedMotion.matches) return;
+                        const bounds = card.getBoundingClientRect();
+                        const x = Math.max(0, Math.min(1, (event.clientX-bounds.left)/bounds.width));
+                        const y = Math.max(0, Math.min(1, (event.clientY-bounds.top)/bounds.height));
+                        card.style.setProperty('--spot-x', (x*100)+'%');
+                        card.style.setProperty('--spot-y', (y*100)+'%');
+                        card.style.setProperty('--rx', ((.5-y)*5)+'deg');
+                        card.style.setProperty('--ry', ((x-.5)*6)+'deg');
+                    });
+                    card.addEventListener('pointerleave', () => {
+                        card.style.setProperty('--rx','0deg');
+                        card.style.setProperty('--ry','0deg');
+                    });
+                });
+            }
             // El logo original se conserva. Si falta el PNG, se muestra un símbolo temporal.
             const logo = document.querySelector('.logo-container img');
             const logoBox = logo.parentElement;
